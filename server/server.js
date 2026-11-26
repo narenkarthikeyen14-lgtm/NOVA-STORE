@@ -60,7 +60,7 @@ console.log({
     await sequelize.sync();
     console.log("Database Tables Synchronized!");
 
-    app.listen(PORT, () => {
+    app.listen(PORT, "0.0.0.0", () => {
       console.log(`NOVA STORE server running on port ${PORT}`);
     });
  } catch (error) {

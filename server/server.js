@@ -45,6 +45,15 @@ const PORT = process.env.PORT || 5000;
 
 const startServer = async () => {
   try {
+    console.log("Checking database configuration...");
+
+console.log({
+  host: process.env.DB_HOST,
+  port: process.env.DB_PORT,
+  database: process.env.DB_NAME,
+  usernameConfigured: Boolean(process.env.DB_USER),
+  passwordConfigured: Boolean(process.env.DB_PASSWORD),
+});
     await sequelize.authenticate();
     console.log("MySQL Database Connected Successfully!");
 
@@ -54,10 +63,11 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`NOVA STORE server running on port ${PORT}`);
     });
-  } catch (error) {
-    console.error("Server startup failed:", error.message);
-    process.exit(1);
-  }
+ } catch (error) {
+  console.error("Server startup failed:");
+  console.error(error);
+  process.exit(1);
+}
 };
 
 startServer();

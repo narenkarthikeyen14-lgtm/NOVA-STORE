@@ -64,7 +64,7 @@ console.log({
       console.log(`NOVA STORE server running on port ${PORT}`);
     });
  } catch (error) {
-  console.error("Server startup failed:");
+  console.error("SERVER STARTUP FAILED:");
   console.error(error);
   process.exit(1);
 }
